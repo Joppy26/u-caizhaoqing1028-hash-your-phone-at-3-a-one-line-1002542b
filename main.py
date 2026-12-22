@@ -31,10 +31,17 @@ ENTRY = (
     "stop using my flashlight to look for my charger."
 )
 
+# Contest limits for the one-liner, checked before anything is written.
+MIN_ENTRY_CHARS = 1
+MAX_ENTRY_CHARS = 140
+
 
 def main() -> None:
-    if not 1 <= len(ENTRY) <= 140:
-        raise ValueError(f"entry must be 1-140 characters, got {len(ENTRY)}")
+    if not MIN_ENTRY_CHARS <= len(ENTRY) <= MAX_ENTRY_CHARS:
+        raise ValueError(
+            f"entry must be {MIN_ENTRY_CHARS}-{MAX_ENTRY_CHARS} characters, "
+            f"got {len(ENTRY)}"
+        )
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
